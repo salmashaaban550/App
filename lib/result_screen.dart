@@ -14,7 +14,6 @@ class ResultScreen extends StatelessWidget {
     required this.prediction,
   });
 
-  /// بيحوّل الاحتمالات (0.64) لنسب صحيحة مجموعها 100 بالظبط
   static List<int> _percentages(Prediction p) {
     final raw = [p.homeWin, p.draw, p.awayWin].map((e) => e * 100).toList();
     final r = raw.map((e) => e.round()).toList();
@@ -85,7 +84,6 @@ class ResultScreen extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 22),
             child: Column(children: [
-              // كارت النتيجة الرئيسي + الكاس نصه جوه ونصه برا
               Stack(
                 clipBehavior: Clip.none,
                 alignment: Alignment.topCenter,
@@ -95,21 +93,19 @@ class ResultScreen extends StatelessWidget {
                     width: double.infinity,
                     alignment: Alignment.center,
                     padding: const EdgeInsets.only(top: 60),
-                    clipBehavior: Clip.hardEdge, // الجمل تطلع من حدود الكارت
+                    clipBehavior: Clip.hardEdge,
                     decoration: BoxDecoration(
                       color: const Color(0xFF14111C),
                       borderRadius: BorderRadius.circular(AppRadius.sheet),
                       border: Border.all(color: AppColors.border),
                     ),
                     child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-                      // من فوق
                       _Enter(
                         from: const Offset(0, -100),
                         child: Text('Prediction Result',
                             style: AppText.inter(12, FontWeight.w600, color: AppColors.textSecondary)),
                       ),
                       const SizedBox(height: 8),
-                      // من الشمال
                       _Enter(
                         from: const Offset(-320, 0),
                         child: Text(titleText,
@@ -117,14 +113,12 @@ class ResultScreen extends StatelessWidget {
                             style: AppText.inter(22, FontWeight.w800, italic: true)),
                       ),
                       const SizedBox(height: 4),
-                      // من اليمين
                       _Enter(
                         from: const Offset(320, 0),
                         child: Text(subText, style: AppText.inter(13, FontWeight.w400)),
                       ),
                     ]),
                   ),
-                  // الكاس من تحت
                   Positioned(
                     top: -60,
                     child: _Enter(
@@ -167,10 +161,9 @@ class _AnimatedTrophy extends StatefulWidget {
 
 class _AnimatedTrophyState extends State<_AnimatedTrophy>
     with SingleTickerProviderStateMixin {
-  static const _turns = 2; // عدد اللفّات في كل دورة
-  static const _spinPart = 0.4; // نسبة وقت اللف من الدورة (الباقي وقوف)
+  static const _turns = 2;
+  static const _spinPart = 0.4;
 
-  // الدورة كاملة: لف سريع ثم وقوف ثم يلف تاني
   late final AnimationController _c = AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 3000),
@@ -191,13 +184,13 @@ class _AnimatedTrophyState extends State<_AnimatedTrophy>
   Widget build(BuildContext context) => AnimatedBuilder(
     animation: _spin,
     builder: (_, child) {
-      final v = _spin.value; // 0 → 1 وقت اللف، وبعدين يثبت على 1 وقت الوقوف
+      final v = _spin.value;
       return Transform.translate(
-        offset: Offset(0, -10 * math.sin(math.pi * v)), // نطّة خفيفة أثناء اللف
+        offset: Offset(0, -10 * math.sin(math.pi * v)),
         child: Transform(
           alignment: Alignment.center,
           transform: Matrix4.identity()
-            ..setEntry(3, 2, 0.002) // عمق بسيط
+            ..setEntry(3, 2, 0.002)
             ..rotateY(v * 2 * math.pi * _turns),
           child: child,
         ),
@@ -212,8 +205,6 @@ class _AnimatedTrophyState extends State<_AnimatedTrophy>
   );
 }
 
-// بيشغّل حركة دخول مرة واحدة من الاتجاه المحدد لمكانه الأصلي
-// كل العناصر بنفس المدة فبتطلع كلها مع بعض في نفس اللحظة
 class _Enter extends StatelessWidget {
   final Offset from;
   final Widget child;
@@ -251,7 +242,7 @@ class _BigTeam extends StatelessWidget {
           borderRadius: BorderRadius.circular(22),
           border: Border.all(color: AppColors.border),
         ),
-        child: TeamBadge(team, size: 84 * 34 / 54), // الدرع 44x55 في التصميم
+        child: TeamBadge(team, size: 84 * 34 / 54),
       ),
       const SizedBox(height: 10),
       Text(team.name,

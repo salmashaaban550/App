@@ -4,7 +4,7 @@ import 'package:http/http.dart' as http;
 class Prediction {
   final String homeTeam;
   final String awayTeam;
-  final String prediction; // "Home Win" / "Draw" / "Away Win"
+  final String prediction;
   final double homeWin;
   final double draw;
   final double awayWin;
@@ -34,7 +34,6 @@ class Prediction {
 class ApiService {
   static const _base =
       'https://match-predictor.happysky-f3a546bd.francecentral.azurecontainerapps.io';
-  // الـ Container App ممكن ياخد وقت في أول طلب (cold start)
   static const _timeout = Duration(seconds: 40);
 
   static Future<List<String>> getLeagues() async {
@@ -45,7 +44,6 @@ class ApiService {
   }
 
   static Future<List<String>> getTeams(String league) async {
-    // replace(queryParameters) بيعمل URL-encode لوحده
     final uri = Uri.parse('$_base/teams').replace(queryParameters: {'league': league});
     final r = await http.get(uri).timeout(_timeout);
     if (r.statusCode != 200) throw Exception('Teams error ${r.statusCode}');

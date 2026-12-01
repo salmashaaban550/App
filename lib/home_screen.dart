@@ -96,7 +96,7 @@ class _HomeScreenState extends State<HomeScreen> {
       _showError('جاري تحميل الفرق...');
       return;
     }
-    final other = isHome ? away : home; // الفريق المختار في الخانة التانية
+    final other = isHome ? away : home;
     final r = await showSelectionSheet(
       context,
       title: isHome ? 'Select home team' : 'Select away team',

@@ -3,7 +3,7 @@ import 'theme.dart';
 
 class Team {
   final String name, short;
-  final Color c1, c2; // لونين الدرع (نصف يسار / نصف يمين)
+  final Color c1, c2;
   final bool darkText;
   const Team(this.name, this.short, this.c1, [Color? c2, this.darkText = false])
       : c2 = c2 ?? c1;
@@ -22,7 +22,6 @@ const teams = <Team>[
   Team('Real Madrid', 'RM', Color(0xFFFFFFFF), Color(0xFFFEBE10), true),
 ];
 
-/// ألوان احتياطية للفرق اللي مش في القايمة الثابتة
 const _fallbackColors = <Color>[
   Color(0xFF7C3AED),
   Color(0xFF0EA5E9),
@@ -34,8 +33,6 @@ const _fallbackColors = <Color>[
   Color(0xFF14B8A6),
 ];
 
-/// بيرجّع الفريق من القايمة، ولو مش موجود بيعمل فريق احتياطي
-/// (أول حرفين من الاسم + لون ثابت مشتق من الاسم)
 Team teamByName(String n) {
   for (final t in teams) {
     if (t.name == n) return t;
@@ -83,7 +80,6 @@ class _ShieldPainter extends CustomPainter {
   bool shouldRepaint(covariant _ShieldPainter old) => old.team != team;
 }
 
-/// شارة الفريق: درع مرسوم بالكود + حروف الفريق
 class TeamBadge extends StatelessWidget {
   final Team team;
   final double size;
@@ -137,7 +133,6 @@ class TrophyIcon extends StatelessWidget {
       const Icon(Icons.emoji_events, size: 22, color: Color(0xFFF5B73B));
 }
 
-/// الـ Dropdown (League / Home / Away)
 class SelectorField extends StatelessWidget {
   final Widget leading;
   final String label, value;
@@ -282,7 +277,6 @@ class AppBottomNav extends StatelessWidget {
   );
 }
 
-/// خلفية بنفسجية بدل صور الـ Hero (تدرج + كورة باهتة)
 class PurpleBackdrop extends StatelessWidget {
   final Widget child;
   const PurpleBackdrop({super.key, required this.child});

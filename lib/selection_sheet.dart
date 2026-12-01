@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'theme.dart';
 import 'widgets.dart';
 
-/// Bottom sheet عام: يرجّع الاسم المختار.
 Future<String?> showSelectionSheet(
     BuildContext context, {
       required String title,

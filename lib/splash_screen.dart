@@ -12,13 +12,11 @@ class SplashScreen extends StatelessWidget {
       body: Stack(
         fit: StackFit.expand,
         children: [
-          // صورة الخلفية
           Image.asset(
             'assets/images/splash_bg.png',
             fit: BoxFit.cover,
           ),
 
-          // طبقة تغميق عشان النص يبان (اختياري)
           Container(
             decoration: BoxDecoration(
               gradient: LinearGradient(
@@ -33,7 +31,6 @@ class SplashScreen extends StatelessWidget {
             ),
           ),
 
-          // المحتوى
           SafeArea(
             child: Padding(
               padding: const EdgeInsets.fromLTRB(30, 25, 30, 48),
